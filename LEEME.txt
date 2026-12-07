@@ -1,0 +1,10 @@
+Respaldo sin conexión de la Intranet 123 (ATC 123)
+Generado: 7 de diciembre de 2026 a las 9:00 a. m.
+
+1. Descomprime esta carpeta (si llegó en ZIP).
+2. Abre ABRIR-AQUI.html con doble clic.
+3. Navega con el menú de arriba o usa "Buscar en todo".
+
+Funciona sin Google y sin internet para leer. Los botones que llevan a herramientas externas solo abren si hay internet
+(y las alojadas en Google —Drive, Docs, Firebase/web.app— no abren si Google está caído).
+Las plantillas y generadores incrustados en la intranet sí funcionan sin conexión.

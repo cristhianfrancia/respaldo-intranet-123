@@ -1,0 +1,37 @@
+
+/* Respaldo sin conexión: la barra de navegación original depende de scripts de Google; se reemplaza por #cpc-menu */
+nav.plFg0c, nav.JzO0Vc, .VLoccc .Mz8gvb, [role="button"][aria-label*="menu" i] { display:none !important; }
+.qUO6Ue > .oKdM2c:first-child { cursor:pointer; }
+#cpc-menu { display:flex; align-items:center; gap:2px; margin-left:auto; font-family:"Google Sans",Roboto,Arial,sans-serif; position:relative; z-index:50; }
+#cpc-menu > .m { position:relative; }
+#cpc-menu > .m > a, #cpc-menu > .m > span { display:block; color:#fff; padding:10px 12px; font-size:15px; text-decoration:none; cursor:pointer; white-space:nowrap; border-radius:6px; }
+#cpc-menu > .m > a:hover, #cpc-menu > .m > span:hover { background:rgba(255,255,255,.14); }
+#cpc-menu .sub { display:none; position:absolute; top:100%; left:0; min-width:240px; max-height:70vh; overflow:auto; background:#fff; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.25); padding:6px 0; }
+#cpc-menu .m:hover > .sub, #cpc-menu .m.abierto > .sub { display:block; }
+#cpc-menu .sub .sub { position:static; box-shadow:none; max-height:none; padding:0 0 0 12px; display:block; }
+#cpc-menu .sub a, #cpc-menu .sub span { display:block; padding:7px 14px; color:#1f2937; font-size:14px; text-decoration:none; }
+#cpc-menu .sub a:hover { background:#eff6ff; color:#1d4ed8; }
+#cpc-menu .sub span { font-weight:700; color:#0b4f8c; }
+#cpc-menu .m:last-child .sub { left:auto; right:0; }
+#cpc-burger { display:none; }
+@media (max-width: 900px) {
+  #cpc-menu { flex-wrap:wrap; }
+  #cpc-burger { display:block; color:#fff; background:none; border:1px solid rgba(255,255,255,.5); border-radius:8px; padding:6px 10px; font-size:15px; }
+  #cpc-menu > .m { display:none; }
+  #cpc-menu.abierto { position:fixed; inset:0; background:#0b3b6f; overflow:auto; padding:60px 14px 20px; flex-direction:column; align-items:stretch; }
+  #cpc-menu.abierto > .m { display:block; }
+  #cpc-menu.abierto .sub { display:block; position:static; box-shadow:none; max-height:none; }
+  #cpc-menu.abierto #cpc-burger { position:fixed; top:12px; right:12px; }
+}
+.cpc-emb-enlace { margin:8px 0 4px; padding:8px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; font:13px/1.4 Roboto,Arial,sans-serif; color:#1e3a8a; text-align:center; }
+.cpc-emb-enlace a { color:#1d4ed8; font-weight:700; }
+.cpc-emb-enlace .cpc-emb-nota { color:#64748b; }
+/* sin conexión: el marco (que ocuparía mucho alto en blanco) se oculta y en su lugar va el aviso */
+.cpc-desconectado > div:first-child { padding-top:0 !important; }
+.cpc-desconectado .YMEQtf, .cpc-desconectado .w536ob { position:static !important; height:auto !important; }
+.cpc-desconectado iframe { display:none !important; }
+.cpc-sin-red { display:flex; align-items:center; justify-content:center; min-height:140px; margin:6px 0; padding:20px; background:#f8fafc; border:2px dashed #cbd5e1; border-radius:12px; font:15px/1.5 Roboto,Arial,sans-serif; color:#334155; text-align:center; }
+.cpc-sin-red a { color:#1d4ed8; font-weight:700; }
+#cpc-aviso { position:fixed; left:14px; bottom:14px; z-index:9999; display:flex; gap:8px; align-items:center; background:#0f172a; color:#fff; font:13px/1.2 Roboto,Arial,sans-serif; border-radius:999px; padding:8px 8px 8px 14px; box-shadow:0 6px 20px rgba(0,0,0,.3); }
+#cpc-aviso a { background:#facc15; color:#1e293b; font-weight:700; text-decoration:none; border-radius:999px; padding:6px 12px; }
+#cpc-aviso .x { background:none; color:#94a3b8; border:0; cursor:pointer; font-size:15px; padding:0 4px; }
