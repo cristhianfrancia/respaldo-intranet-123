@@ -1,0 +1,54 @@
+name: Respaldo de la intranet
+
+on:
+  schedule:
+    - cron: '17 11 * * 1' # lunes 6:17 a. m. en Lima (UTC-5)
+  workflow_dispatch: {}   # botón "Run workflow"
+  push:
+    branches: [programa]  # al actualizar el programa: solo prueba, no publica
+
+permissions:
+  contents: write # subir la copia a la rama main
+  pages: write    # pedir que se actualice la página
+
+concurrency:
+  group: respaldo
+  cancel-in-progress: false
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Lima
+      RESPALDO_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: programa
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instalar herramientas
+        run: cd herramientas && npm install --no-audit --no-fund
+      - name: Copiar la intranet
+        run: node respaldo/construir-espejo.js --rastrear
+      - name: Comprobar que la copia está completa
+        run: node respaldo/comprobar-copia.js
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Guardar la copia de prueba (no se publica)
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: copia-de-prueba
+          path: respaldo/espejo-salida/Intranet123-Respaldo
+          retention-days: 1
+      - name: Publicar
+        if: github.event_name != 'push'
+        run: |
+          node respaldo/subir-github.js
+          gh api -X POST "repos/$RESPALDO_REPO/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
