@@ -1,0 +1,8 @@
+{
+  "name": "respaldo-intranet",
+  "private": true,
+  "dependencies": {
+    "cheerio": "1.0.0",
+    "sharp": "0.33.5"
+  }
+}
